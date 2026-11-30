@@ -1,0 +1,41 @@
+services:
+  - type: web
+    name: vyro
+    runtime: node
+    plan: free               # gratis; per non perdere i dati ai riavvii passa a 'starter' e riattiva il disco qui sotto
+    buildCommand: echo "nessuna dipendenza da installare"
+    startCommand: npm start
+    healthCheckPath: /healthz
+    # Disco persistente (richiede piano a pagamento): decommenta per non perdere i dati
+    # disk:
+    #   name: vyro-data
+    #   mountPath: /var/data
+    #   sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: 22.14.0
+      - key: NODE_ENV
+        value: production
+      # - key: DATA_DIR        # decommenta insieme al disco
+      #   value: /var/data
+      - key: APP_SECRET
+        generateValue: true
+      # --- Email gratis con Brevo (300/giorno, senza dominio) ---
+      - key: BREVO_API_KEY
+        sync: false
+      - key: MAIL_FROM
+        sync: false          # l'indirizzo che verifichi su Brevo, es. VYRO <tuamail@gmail.com>
+      # --- (opzionale) Resend, se hai un dominio ---
+      # - key: RESEND_API_KEY
+      #   sync: false
+      # --- SMS (Twilio): lascia vuoto, il login telefono resta disattivato ---
+      - key: TWILIO_ACCOUNT_SID
+        sync: false
+      - key: TWILIO_AUTH_TOKEN
+        sync: false
+      - key: TWILIO_MESSAGING_SERVICE_SID
+        sync: false          # oppure usa TWILIO_FROM con un numero Twilio
+      # Finché non configuri email/SMS i codici appaiono a schermo (SOLO test!).
+      # Quando i provider sono pronti, imposta questo a "false".
+      - key: ALLOW_DEMO_CODES
+        value: "true"
