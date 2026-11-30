@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08050F">
+<title>VYRO · Accedi</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="auth-page">
+<main class="auth">
+  <div class="auth__card">
+    <img src="assets/logo.png" alt="VYRO" class="auth__logo-img">
+    <h1 class="auth__title" id="title">Accedi a VYRO</h1>
+    <p class="auth__sub" id="sub">Ti inviamo un codice di verifica. Niente password.</p>
+
+    <!-- Passo 1: telefono o email -->
+    <form id="stepId" novalidate>
+      <div class="seg" role="tablist">
+        <button type="button" class="seg__btn is-active" data-mode="phone" role="tab">Telefono</button>
+        <button type="button" class="seg__btn" data-mode="email" role="tab">Email</button>
+      </div>
+      <div class="field">
+        <label for="identifier" id="idLabel">Numero di telefono</label>
+        <input id="identifier" type="tel" inputmode="tel" placeholder="+39 333 123 4567" autocomplete="tel" autofocus>
+        <p class="field__hint" id="idHint">Senza prefisso useremo +39 (Italia).</p>
+      </div>
+      <p class="form-error" id="err1" role="alert"></p>
+      <button type="submit" class="btn" id="btn1">Continua</button>
+            <p class="auth__hint">Continuando accetti la <a href="pages/privacy.html">Privacy Policy</a>.</p>
+      <a href="https://wa.me/639758278425?text=Hey%20ho%20bisogno%20d'aiuto%20con%20vyrohat" target="_blank" style="display: block; margin-top: 16px; background: #25D366; color: #fff; padding: 12px; border-radius: 12px; text-align: center; font-weight: 700; font-size: 14px; text-decoration: none;">Contattami su WhatsApp 💬</a>
+    </form>
+
+    <!-- Passo 2: codice -->
+    <form id="stepCode" novalidate hidden>
+      <p class="auth__sub" id="codeSent"></p>
+      <div class="demo-box" id="demoBox" hidden>
+        <strong>Modalità demo</strong>: l'invio reale non è ancora configurato, quindi il codice appare qui.
+        <div class="demo-box__code" id="demoCode"></div>
+      </div>
+      <div class="field">
+        <label for="code">Codice a 6 cifre</label>
+        <input id="code" class="code-input" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code" placeholder="••••••">
+      </div>
+      <p class="form-error" id="err2" role="alert"></p>
+      <button type="submit" class="btn" id="btn2">Verifica</button>
+      <div class="auth__links">
+        <button type="button" id="back">← Cambia</button>
+        <button type="button" id="resend" disabled>Reinvia codice</button>
+      </div>
+    </form>
+
+    <!-- Passo 3: profilo (solo nuovi utenti) -->
+    <form id="stepProfile" novalidate hidden>
+      <div class="field">
+        <label for="pname">Il tuo nome</label>
+        <input id="pname" type="text" maxlength="40" placeholder="Mario Rossi" autocomplete="name">
+      </div>
+      <div class="field">
+        <label for="puser">Username</label>
+        <input id="puser" type="text" maxlength="24" placeholder="mario_rossi" autocomplete="off" autocapitalize="none" spellcheck="false">
+        <p class="field__hint" id="userHint">3-24 caratteri: lettere, numeri e _. Gli altri ti trovano con questo.</p>
+      </div>
+      <p class="form-error" id="err3" role="alert"></p>
+      <button type="submit" class="btn" id="btn3">Inizia a chattare</button>
+    </form>
+  </div>
+</main>
+<footer>
+  <a href="pages/about.html">About Us</a>
+  <a href="pages/faq.html">FAQ</a>
+  <a href="pages/privacy.html">Privacy</a>
+  <a href="pages/copyright.html">Copyright</a><br>
+  Contatto VoIP: <a href="https://wa.me/639758278425?text=Hey%20ho%20bisogno%20d'aiuto%20con%20vyrohat" target="_blank" style="color: #25D366; font-weight: 700; text-decoration: underline;">+63 975 827 8425 (Contattami su WhatsApp)</a><br>
+  © 2026 VYRO - Tutti i diritti riservati.
+</footer>
+<script src="js/login.js"></script>
+</body>
+</html>
