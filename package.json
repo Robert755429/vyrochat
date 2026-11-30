@@ -1,0 +1,12 @@
+{
+  "name": "vyro",
+  "version": "2.0.0",
+  "private": true,
+  "description": "VYRO - la chat che è tua",
+  "license": "UNLICENSED",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server/index.js",
+    "dev": "node --disable-warning=ExperimentalWarning --watch server/index.js"
+  }
+}
